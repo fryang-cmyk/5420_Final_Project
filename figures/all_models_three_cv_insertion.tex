@@ -1,0 +1,40 @@
+% Add \usepackage{graphicx} to the preamble.
+% Insert at the end of Results / LOBO Robustness, following Table 2.
+% This figure compares absolute MAEs; the existing change figure compares
+% differences relative to shuffled CV. Keep both only if space permits.
+
+Figure~\ref{fig:all_models_three_cv} compares development MAE across
+all three validation schemes. The training-mean baseline predicts the
+mean published income estimate in the relevant training fold for every
+validation LSOA, without using any predictors. Its inclusion shows the
+reduction in error achieved by the four predictor-based models relative
+to a constant prediction. The upper panel shows the complete comparison;
+the lower panel enlarges the four predictor-based models so that their
+smaller MAE differences remain visible.
+Random forest has the lowest point-estimate
+MAE in every scheme, while the training-mean baseline has substantially
+higher error. The detailed panel shows that the tree has lower
+point-estimate MAE than OLS and ridge under shuffled and LOBO validation,
+but higher MAE under grouped five-fold validation. These ordering changes
+do not establish clear pairwise reversals; paired model comparisons
+remain unresolved among OLS, ridge, and the tree. Random forest retains
+its advantage under the paired comparisons.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/all_models_three_cv_comparison.pdf}
+    \caption{Development MAE for five models under shuffled five-fold,
+    borough-grouped five-fold, and leave-one-borough-out validation.
+    Training mean is a no-feature baseline that assigns the training-fold
+    mean income estimate to every validation LSOA.
+    The upper panel (a) includes all five models; the lower panel (b) repeats the four
+    predictor-based models on a narrower horizontal scale to make their
+    differences visible. The panels therefore use different horizontal scales.
+    Points and numeric labels show MAE in pounds; whiskers show 95\%
+    borough-bootstrap intervals conditional on fixed out-of-fold predictions.
+    Shuffled absolute errors are averaged over five repeats.
+    Lower values indicate better prediction of published income estimates.
+    Pairwise conclusions use paired error differences rather than
+    overlap of these marginal intervals.}
+    \label{fig:all_models_three_cv}
+\end{figure}

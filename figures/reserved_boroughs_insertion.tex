@@ -1,0 +1,37 @@
+% Insert after Table 3 in Results / Reserved Boroughs.
+% Requires \usepackage{graphicx} in the preamble.
+
+Figure~\ref{fig:reserved_all_models} shows how prediction error varies
+across the seven reserved boroughs and in the pooled test set.
+Ridge, tree, and forest hyperparameters are selected using grouped
+three-fold CV on the development set; all five models are then fitted
+on all 26 development boroughs. Training mean and OLS require no tuning.
+The pooled row averages absolute errors over all 1,068 test LSOAs,
+weighting LSOAs equally rather than weighting boroughs equally.
+The training-mean baseline predicts
+the development-set mean income estimate for every test LSOA; it has
+higher MAE than all four predictor-based models in every borough.
+Random forest has the lowest MAE in Ealing, Hounslow, Kensington and
+Chelsea, and Wandsworth. OLS has the lowest MAE in Enfield, while ridge
+has the lowest MAE in Havering and Richmond upon Thames. Thus,
+forest's lowest pooled MAE does not imply the lowest MAE in each borough.
+These comparisons are descriptive and do not guide further model selection.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/reserved_boroughs_all_models.pdf}
+    \caption{MAE in the seven reserved boroughs and pooled test set for all five models.
+    Hyperparameters for ridge, tree, and forest are selected using grouped
+    three-fold CV on the development set; training mean and OLS require no tuning.
+    All models are fitted on all 26 development boroughs before test prediction.
+    The highlighted pooled row weights all 1,068 test LSOAs equally.
+    The upper panel (a) shows the complete comparison, including the
+    training-mean baseline, which uses no predictors. The lower panel (b)
+    repeats the four predictor-based models on a narrower horizontal
+    scale. Colors and marker shapes identify models, and numeric labels
+    report MAE in pounds. The sample size $n$ is the number of LSOAs
+    in each borough. Results are descriptive; no test-set uncertainty
+    intervals are reported. Lower values indicate better prediction
+    of published income estimates.}
+    \label{fig:reserved_all_models}
+\end{figure}

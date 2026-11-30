@@ -1,0 +1,53 @@
+% Add this package to the paper's preamble:
+% \usepackage{graphicx}
+%
+% Upload the two figure PDFs to an Overleaf folder named figures.
+% Figure 1: insert after Table 2, at the end of the LOBO Robustness subsection.
+% Add the paragraph below immediately before the figure environment.
+
+Figure~\ref{fig:borough_holdout_changes} summarizes the changes relative
+to shuffled validation. All four predictor-based models have positive
+paired intervals under both grouped five-fold and LOBO validation.
+Random forest shows the largest increase, although its absolute MAE
+remains the lowest under both schemes (Tables~\ref{tab:main_results}
+and~\ref{tab:lobo_results}). The training-mean interval includes zero
+under grouped five-fold validation. LOBO uses larger training sets,
+so differences between the panels also reflect training size and composition.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig1_borough_holdout_changes.pdf}
+    \caption{Changes in development MAE under borough holdout.
+    Points show (a) grouped-minus-shuffled and (b) LOBO-minus-shuffled
+    MAE differences; horizontal error bars show 95\% paired
+    borough-bootstrap intervals conditional on fixed out-of-fold
+    predictions. Positive values indicate higher prediction error
+    under borough holdout. Shuffled absolute errors are averaged over
+    five repeats. Both panels use the same horizontal scale.}
+    \label{fig:borough_holdout_changes}
+\end{figure}
+
+% Figure 2: insert after Table 3, at the end of the Reserved Boroughs subsection.
+% Add the paragraph below immediately before the figure environment.
+
+Figure~\ref{fig:reserved_forest_ols} compares random forest with the OLS
+baseline within each reserved borough. Forest has lower MAE in four
+of the seven boroughs, with its largest reduction in Kensington and Chelsea.
+OLS has lower MAE in Enfield, Richmond upon Thames, and Havering,
+although the Havering difference is only about \pounds25.
+Thus, forest's lower pooled MAE does not imply lower error in every
+borough. These borough-level comparisons are descriptive and are
+not used for further model selection.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig2_reserved_forest_vs_ols.pdf}
+    \caption{Reserved-borough MAE differences between random forest
+    and OLS. Negative values favor random forest; positive values
+    favor OLS. Labels report differences in pounds, computed before
+    rounding the individual MAEs. The sample size $n$ is the number
+    of LSOAs in each borough. Line segments connect each difference
+    to zero and do not represent uncertainty intervals. No
+    reserved-borough confidence intervals are reported.}
+    \label{fig:reserved_forest_ols}
+\end{figure}
